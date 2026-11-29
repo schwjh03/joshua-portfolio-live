@@ -1,0 +1,46 @@
+name: Check portfolio domain
+
+on:
+  workflow_dispatch:
+
+permissions:
+  pages: read
+
+jobs:
+  diagnose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Check DNS and HTTP from GitHub's network
+        run: |
+          for host in joshuaportfolio.studio www.joshuaportfolio.studio; do
+            echo "DNS for $host"
+            dig +noall +answer "$host" A
+            dig +noall +answer "$host" AAAA
+            dig +noall +answer "$host" CAA
+            echo "HTTP for $host"
+            curl --silent --show-error --head --max-time 20 "http://$host/" || true
+            echo "HTTPS for $host"
+            curl --silent --show-error --head --max-time 20 "https://$host/" || true
+          done
+      - name: Read Pages configuration and certificate status
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/${{ github.repository }}/pages" --jq '{status,cname,html_url,https_enforced,https_certificate,protected_domain_state}'
+      - name: Wait for valid HTTPS certificates
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for attempt in $(seq 1 20); do
+            date -u
+            gh api "repos/${{ github.repository }}/pages" --jq '{cname,https_enforced,https_certificate}'
+            if curl --fail --silent --show-error --head --max-time 10 https://www.joshuaportfolio.studio/ &&
+               curl --fail --silent --show-error --head --max-time 10 https://joshuaportfolio.studio/; then
+              echo "Both domain names have valid HTTPS certificates."
+              exit 0
+            fi
+            sleep 30
+          done
+          echo "::error::GitHub has not finished issuing the domain certificates."
+          exit 1
