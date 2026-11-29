@@ -8,4 +8,6 @@ Browser-delivered HTML, CSS, JavaScript, WebAssembly, and assets necessarily rem
 
 Only `site/` is deployed. Publication is manual: **Actions → Publish public demos → Run workflow**. The domain remains registered with Squarespace.
 
+Published pages include Cloudflare Web Analytics for aggregate page visits and performance. The embed identifier is public and is not a Cloudflare account credential. Analytics is configured in the private source exporter; do not add account credentials to this repository.
+
 Updates must come from the reviewed public export of the private portfolio source. Do not copy the private project's root, Git history, source templates, original source downloads, or confidential files into this repository.
