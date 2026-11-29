@@ -1,0 +1,7 @@
+*.data binary
+*.wasm binary
+*.zip binary
+*.png binary
+*.jpg binary
+*.ttf binary
+site/demos/neon-ante/licenses/** -whitespace

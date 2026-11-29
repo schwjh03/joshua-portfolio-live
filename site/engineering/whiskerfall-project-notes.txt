@@ -1,0 +1,31 @@
+Whiskerfall Cottage — Project notes
+
+A browser RPG where exploration, encounters, equipment, and multi-stage combat share one adventure state.
+
+Purpose
+The game needs to preserve a sense of place as the player moves between cottage rooms, woodland paths, dialogue, and real-time boss encounters. New battle mechanics also need readable controls.
+
+Implementation
+Give movement modes explicit rules
+Boss sequences can move between free dodging, gravity platforms, and orbital steering. Each mode presents its controls, while attack choreography coordinates the hazards and transitions.
+
+Separate practice from the adventure
+Practice battles use normalized combat stats and snapshot adventure resources. Leaving practice restores those resources, so experimenting with a boss does not consume story provisions.
+
+Validate saves before restoring them
+Saved XP is bounded, equipment IDs are checked against known items, levels are derived from XP, and room access follows progression flags. Malformed or unavailable browser storage is handled without blocking the game.
+
+Setup
+Open the browser demo in a modern browser. Keyboard and touch controls are shown in the game. Use boss practice to try attacks directly, or Begin / Continue for the story. Local development uses a static web server; no account or backend is required.
+
+Checks
+The practice interface exposes individual attacks and movement modes for focused manual checks.
+The implementation restores adventure resources after practice and derives equipment bonuses from recognized items.
+Regression checks cover all 48 attack lifecycles, room transitions, parry timing, counter charges, and one-time quest rewards.
+Gameplay and progression are browser-local. The tour contains actual gameplay captures; the environment image above is game artwork.
+
+Current limits
+This is a playable prototype with two story guardians. Saves belong to the current browser; there is no account or cloud synchronization.
+
+Next step
+A useful next step is structured playtesting: record how often players understand each mode change and where damage feels unavoidable, then tune telegraphs and recovery windows.

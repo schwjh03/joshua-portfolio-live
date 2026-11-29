@@ -1,0 +1,31 @@
+Light Lab 2D — Project notes
+
+A desktop optical workbench that connects editable scenes, spectral ray tracing, and live detector readings.
+
+Purpose
+An optics simulation needs more than attractive beams. Moving a mirror or changing a prism should produce understandable changes, while editing and saving remain predictable.
+
+Implementation
+Trace wavelengths, then draw color
+White light is sampled as 15 wavelength bands. The solver bends those bands using a wavelength-dependent refractive index; the renderer adds illustrative color and glow. Detector readings use the underlying power rather than displayed brightness.
+
+Keep interactions bounded
+Reflection, transmission, and branch limits keep complicated scenes from growing without a bound. Rays advance slightly past each hit to avoid repeatedly intersecting the same surface because of floating-point rounding.
+
+Protect work when changing scenes
+Named scene saving, recovery, and Undo work together. Edited work is preserved before switching scenes, and a failed preservation cancels the switch. Named saves replace the destination atomically.
+
+Setup
+Windows: install a C++17 compiler and GNU Make using MSYS2 UCRT64. From the project source folder, run mingw32-make build. The source includes raylib headers and its Windows static library. Run LightLab2D.exe after building; mingw32-make test runs the project checks.
+
+Checks
+The existing optics tests cover refraction, reflection, spectral mixtures, and scene-file compatibility.
+Existing UI checks exercise placement, selection, deletion, Undo, and individual laser settings.
+Existing native-window checks include opening and closing inspectors, multiple lasers, and named-scene switching.
+The project includes computational tests and scripted checks of the rendered interface and native inspector windows.
+
+Current limits
+This is sampled geometric optics. It does not model diffraction or interference, and dense scenes can truncate weak ray branches. It currently targets 64-bit Windows.
+
+Next step
+A useful next step is a set of repeatable reference scenes that make numerical accuracy and ray-budget tradeoffs easier to compare.

@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SproutSmith — Your growing space</title>
+    <meta
+      name="description"
+      content="A local plant care app with Rule-based care planning, reminders, programmable devices, and upgrades."
+    />
+    <link rel="stylesheet" href="./styles.css" /><link rel="stylesheet" href="polish.css?v=garden-5" />
+  <link rel="stylesheet" href="readability.css?v=12"></head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Application navigation"><a class="portfolio-back" href="../../">← Joshua’s portfolio</a>
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">S</div>
+          <div>
+            <p class="eyebrow">SproutSmith</p>
+            <h1>Your growing space</h1>
+          </div>
+        </div>
+
+        <nav class="nav-stack" aria-label="Primary">
+          <button class="nav-button is-active" data-view="dashboard" type="button">
+            <span aria-hidden="true">Home</span>
+            Garden
+          </button>
+          <button class="nav-button" data-view="assistant" type="button">
+            <span aria-hidden="true">?</span>
+            Care Helper
+          </button>
+          <button class="nav-button" data-view="devices" type="button">
+            <span aria-hidden="true">{}</span>
+            Devices
+          </button>
+          <button class="nav-button" data-view="lab" type="button">
+            <span aria-hidden="true">Fn</span>
+            Coding Lab
+          </button>
+        <button class="nav-button" data-view="journal" type="button"><span aria-hidden="true">≋</span>Care Journal</button></nav><p class="prototype-note">Rule-based care guides.<br>Devices are simulated.</p>
+
+        <section class="quick-stats" aria-label="Garden stats">
+          <div>
+            <span id="statPlants">0</span>
+            <small>plants</small>
+          </div>
+          <div>
+            <span id="statDue">0</span>
+            <small>need care</small>
+          </div>
+          <div>
+            <span id="statDevices">0</span>
+            <small>devices</small>
+          </div>
+        </section>
+      </aside>
+
+      <main>
+        <div class="garden-toolbar"><span id="storage-status">Saved on this device</span><div><button id="export-garden" class="ghost-button">Export garden</button><label class="import-button" for="import-garden">Import backup<input id="import-garden" type="file" accept=".json,application/json"></label></div></div><section class="hero">
+          <div class="hero-copy">
+            <p class="eyebrow">A little care, every day</p>
+            <h2>Good things grow<br>with a little attention.</h2>
+            <p>
+              Know what needs care, remember what you have done, and find a calmer rhythm for every plant.
+            </p>
+          </div>
+          <div class="hero-panel" aria-label="Next care task">
+            <div class="plant-orb" aria-hidden="true">
+              <span class="leaf leaf-a"></span>
+              <span class="leaf leaf-b"></span>
+              <span class="stem"></span>
+            </div>
+            <div>
+              <p class="eyebrow">Next best action</p>
+              <h3 id="nextActionTitle">Add your first plant</h3>
+              <p id="nextActionBody">A suggested care rhythm, guided by your observations.</p>
+            </div>
+          </div>
+        </section>
+
+        <div id="garden-status" class="garden-status" role="status" aria-live="polite">Start with your own plant or explore the sample garden.</div><section class="view is-visible" id="dashboard" aria-labelledby="gardenTitle">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Garden</p>
+              <h2 id="gardenTitle">My garden</h2>
+            </div>
+            <button class="primary-button" id="seedDemo" type="button">Explore sample garden</button>
+          </div>
+
+          <section id="week-planner" class="week-planner panel" aria-label="Seven-day care planner"></section><div class="grid two-col">
+            <form class="panel form-panel" id="plantForm">
+              <h3 id="plant-form-title">Add a plant</h3>
+              <label>
+                Plant name
+                <input id="plantName" autocomplete="off" placeholder="Monstera by the window" required />
+              </label>
+              <div class="form-row">
+                <label>
+                  Plant type
+                  <select id="plantType">
+                    <option value="tropical">Tropical leafy</option>
+                    <option value="succulent">Succulent or cactus</option>
+                    <option value="herb">Herb or edible</option>
+                    <option value="flowering">Flowering</option>
+                    <option value="fern">Fern</option>
+                  </select>
+                </label>
+                <label>
+                  Light
+                  <select id="plantLight">
+                    <option value="bright">Bright indirect</option>
+                    <option value="medium">Medium</option>
+                    <option value="low">Low</option>
+                    <option value="direct">Direct sun</option>
+                  </select>
+                </label>
+              </div>
+              <div class="form-row">
+                <label>
+                  Pot size
+                  <select id="plantPot">
+                    <option value="small">Small</option>
+                    <option value="medium">Medium</option>
+                    <option value="large">Large</option>
+                  </select>
+                </label>
+                <label>
+                  Room humidity
+                  <select id="plantHumidity">
+                    <option value="dry">Dry</option>
+                    <option value="normal">Normal</option>
+                    <option value="humid">Humid</option>
+                  </select>
+                </label>
+              </div>
+              <label>Last watered<input id="last-watered" type="date" required></label><button id="plant-submit" class="primary-button" type="submit">Add to my garden</button><button id="cancel-edit" class="ghost-button" type="button" hidden>Cancel editing</button>
+            </form>
+
+            <div class="panel">
+              <h3>Your care schedule</h3><p class="guide-note">Intervals are a starting point. Check the plant and soil before watering.</p>
+              <div class="timeline" id="reminderList"></div>
+            </div>
+          </div>
+
+          <div class="garden-filters"><label>Find a plant<input id="plant-search" type="search" placeholder="Search name or type"></label><label>Show<select id="care-filter"><option value="all">All plants</option><option value="due">Care due</option><option value="track">On track</option></select></label><p id="today-summary"></p></div><div class="plant-grid" id="plantGrid"></div>
+        </section>
+
+        <section class="view" id="assistant" aria-labelledby="assistantTitle">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Care Helper</p>
+              <h2 id="assistantTitle">A second look at your plant</h2>
+            </div>
+          </div>
+          <div class="grid two-col">
+            <div class="panel">
+              <h3>Ask for a care move</h3>
+              <label>
+                Choose a plant
+                <select id="assistantPlant"></select>
+              </label>
+              <label>
+                What is happening?
+                <textarea
+                  id="assistantQuestion"
+                  rows="5"
+                  placeholder="Leaves are curling, soil is still damp, or I want it to grow faster..."
+                ></textarea>
+              </label>
+              <button class="primary-button" id="askAssistant" type="button">Suggest Care</button>
+            </div>
+            <div class="panel response-panel">
+              <h3>Care guide</h3>
+              <div id="assistantAnswer" class="assistant-answer">
+                Add a plant or choose one from your garden to get a recommendation.
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="view" id="devices" aria-labelledby="devicesTitle">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Devices</p>
+              <h2 id="devicesTitle">Your simulated care devices</h2>
+            </div>
+          </div>
+          <div class="grid two-col">
+            <form class="panel form-panel" id="deviceForm">
+              <h3>Add a device</h3>
+              <label>
+                Device name
+                <input id="deviceName" autocomplete="off" placeholder="Shelf sensor kit" required />
+              </label>
+              <div class="form-row">
+                <label>
+                  Device type
+                  <select id="deviceType">
+                    <option value="sensor">Sensor node</option>
+                    <option value="pump">Auto-water pump</option>
+                    <option value="light">Grow light</option>
+                    <option value="hub">Garden hub</option>
+                  </select>
+                </label>
+                <label>
+                  Assigned plant
+                  <select id="devicePlant"></select>
+                </label>
+              </div>
+              <button class="primary-button" type="submit">Add Device</button>
+            </form>
+
+            <div class="panel">
+              <h3>Device upgrades</h3>
+              <label>
+                Upgrade target
+                <select id="upgradeDevice"></select>
+              </label>
+              <div class="upgrade-list" id="upgradeList"></div>
+            </div>
+          </div>
+          <div class="device-grid" id="deviceGrid"></div>
+        </section>
+
+        <section class="view" id="lab" aria-labelledby="labTitle">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Coding Lab</p>
+              <h2 id="labTitle">Build a care routine</h2>
+            </div>
+          </div>
+          <div class="grid two-col">
+            <div class="panel">
+              <h3>Install function</h3>
+              <label>
+                Target device
+                <select id="codeDevice"></select>
+              </label>
+              <label>
+                Function library
+                <select id="codeFunction"></select>
+              </label>
+              <button class="primary-button" id="installFunction" type="button">Install Function</button>
+            </div>
+            <div class="panel code-panel">
+              <h3>Generated device logic</h3>
+              <pre id="codePreview"></pre>
+            </div>
+          </div>
+        </section>
+        <section class="simulation-panel panel" aria-labelledby="simulation-title"><div><p class="eyebrow">Device playground</p><h3 id="simulation-title">Try a sensor reading</h3><p class="guide-note">Uses the device selected in Coding Lab. Nothing is sent to real hardware.</p></div><div class="simulation-inputs"><label>Soil moisture (%)<input id="sim-moisture" type="number" min="0" max="100" value="20"></label><label>Light hours<input id="sim-light" type="number" min="0" max="24" value="4"></label><button id="run-simulation" class="primary-button">Run simulation</button></div><p id="simulation-result" role="status">Install a function in Coding Lab, then test how its rules respond.</p></section>
+        <section class="view" id="journal" aria-labelledby="journal-title"><div class="section-head"><div><p class="eyebrow">The little things add up</p><h2 id="journal-title">Care Journal</h2></div></div><section id="garden-activity" class="garden-activity panel"></section><div class="journal-columns"><section><h3>Completed care</h3><div id="care-history"></div></section><section><div class="observation-heading"><h3>Plant observations</h3><button id="add-observation" class="primary-button">Add observation</button></div><div id="observation-list"></div></section></div></section>
+      </main>
+    </div>
+
+    <template id="plantCardTemplate">
+      <article class="plant-card">
+        <div class="plant-card-top">
+          <div class="plant-icon" aria-hidden="true"></div>
+          <button class="ghost-button" data-action="remove" type="button">Remove</button>
+        </div>
+        <h3></h3>
+        <p class="meta"></p>
+        <div class="care-chips"></div>
+        <div class="care-note"></div>
+      </article>
+    </template>
+
+    <template id="deviceCardTemplate">
+      <article class="device-card">
+        <div class="device-head">
+          <div>
+            <p class="eyebrow device-kind"></p>
+            <h3></h3>
+          </div>
+          <button class="ghost-button" data-action="remove-device" type="button">Remove</button>
+        </div>
+        <p class="meta"></p>
+        <div class="meter" aria-label="Device power level"><span></span></div>
+        <div class="module-list"></div>
+      </article>
+    </template>
+
+    <dialog id="observation-dialog" aria-labelledby="observation-title"><button id="close-observation" type="button" class="observation-close" aria-label="Close observation">×</button><form id="observation-form"><p class="eyebrow">Take a closer look</p><h2 id="observation-title">A note from your garden</h2><label>Plant<select id="observation-plant"></select></label><label>Observation type<select id="observation-condition"><option value="routine">Routine check</option><option value="new-growth">New growth</option><option value="changed">Something changed</option><option value="pests">Pest observation</option></select></label><label>What did you notice?<textarea id="observation-note" rows="5" maxlength="500" required placeholder="A new leaf is opening. Soil still feels damp. Moved it away from the vent…"></textarea></label><button type="submit" class="primary-button">Save observation</button></form></dialog>
+    <script src="./garden-tools.js?v=garden-5"></script><script src="./app.js?v=garden-5"></script>
+
+</body>
+</html>

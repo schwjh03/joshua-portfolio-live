@@ -1,0 +1,12 @@
+:root { --muted:#425d45; font:18px/1.65 system-ui,Segoe UI,Arial,sans-serif; }
+body { font-family:system-ui,Segoe UI,Arial,sans-serif; }
+button,input,select,textarea { font-family:inherit; }
+p,.hero-copy>p,.care-note,.assistant-answer,.upgrade-item p,.plant-card p { line-height:1.7; }
+.eyebrow,.prototype-note,.portfolio-back,.quick-stats small,.hero-panel p,.hero-panel small,.garden-toolbar,.timeline-item small,.week-days small,.activity-days small { font-size:.8rem; line-height:1.6; }
+.nav-button,.primary-button,.ghost-button,.import-button,.garden-toolbar button,.plant-tools button,.section-head .primary-button,.care-button,.planner-task button { font-size:.95rem; min-height:48px; }
+.garden-filters label,.form-row label,.timeline-item,.planner-detail>div>p,.planner-task>div>span,.garden-status,.upgrade-item p { font-size:1rem; }
+input,select,textarea { font-size:1rem!important; min-height:46px; }
+pre { font-size:.95rem; line-height:1.75; }
+.week-days button>span { font-size:.85rem; }.week-days small { font-size:.8rem; }
+button:disabled { opacity:1; color:#58685b; background:#dbe4d6; }
+@media(max-width:640px){.week-days{grid-template-columns:repeat(4,minmax(0,1fr))}.activity-days{grid-template-columns:repeat(7,minmax(0,1fr))}.garden-filters{grid-template-columns:1fr}.garden-toolbar{flex-wrap:wrap}.garden-toolbar>div{flex-wrap:wrap}.plant-tools{flex-wrap:wrap}.nav-stack{grid-template-columns:1fr 1fr}}

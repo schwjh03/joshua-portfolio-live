@@ -1,0 +1,31 @@
+Picture & Code Database — Project notes
+
+A Java Swing library for pictures, code notes, and files, with local persistence and optional compiler checks.
+
+Purpose
+A useful desktop library should keep imported files available after restart, preserve their original names, and support searching and editing without relying on where the original file lives.
+
+Implementation
+Separate display names from stored names
+Imported files are copied into managed folders under UUID-based filenames. The original name remains metadata, allowing two files with the same display name to coexist.
+
+Reuse one storage model
+Pictures and code files use separate folders and TSV metadata files through FileDatabase. Records hold an ID, original name, stored path, and creation time.
+
+Use installed language tools
+The code editor can invoke Java, C, C++, Rust, or Python checking tools through ProcessBuilder. Checks depend on the relevant tool being installed; the app does not claim to provide its own compiler.
+
+Setup
+Install JDK 17 or later. From the source folder, compile with javac -d out src/PictureDatabaseApp.java, then run java -cp out PictureDatabaseApp. Launch from a writable working folder: the app creates its data directory there. Language checks require their corresponding compilers or interpreters.
+
+Checks
+The storage path is distinct from the original display name in the implementation.
+Saved metadata is read on startup, and records are restored when their stored files exist.
+The code-checking workflow depends on local language tools and reports their output.
+The application source compiles with JDK 17. The storage behavior above describes the implementation; runtime checks also require a writable data directory and the relevant language tools.
+
+Current limits
+Storage is folder-backed TSV metadata, rather than SQL. File and metadata updates are separate operations; a future version should make recovery from interrupted writes explicit.
+
+Next step
+A useful next step is transactional SQLite persistence, with migration and tests for duplicate names, interrupted writes, and missing files.
