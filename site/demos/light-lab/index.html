@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#090f1b">
+  <title>Light Lab 2D — Joshua</title>
+  <meta name="description" content="Experiment with light in Joshua’s interactive optics lab. Aim lasers, split beams, adjust glass lenses and measure a spectrum in your browser.">
+  <link rel="canonical" href="https://www.joshuaportfolio.studio/demos/light-lab/">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="lab.css">
+  <script type="module" src="lab.js"></script>
+</head>
+<body>
+  <header>
+    <h1><svg viewBox="0 0 52 36" width="44" height="32" fill="none" stroke-width="2" aria-hidden="true">
+      <path d="M22 3 6 32h32Z" fill="#79d9ff22" stroke="#95e5ff"/><path d="M0 20h13l16-4" stroke="white"/>
+      <path d="m29 16 22 4" stroke="#ff737d"/><path d="m29 16 22 9" stroke="#ffce67"/><path d="m29 16 22 14" stroke="#5decca"/><path d="m29 16 19 19" stroke="#ac95ff"/>
+    </svg>Light Lab <span>2D</span></h1>
+    <div class="scene-bar">
+      <select id="scene" aria-label="Scene">
+        <option value="prism">Prism demo</option><option value="focus">Lens focus</option>
+        <option value="split">Splitter lab</option><option value="relay">Mirror relay</option>
+        <option value="room">Mirror room</option><option value="blank">Blank bench</option>
+      </select>
+      <button id="reset" title="Restore this starter scene">Reset</button>
+      <button id="undo" disabled title="Undo the last change (Ctrl+Z)">Undo</button>
+      <button id="save" title="Save one scene in this browser">Save</button>
+      <button id="load" disabled title="Open the scene saved in this browser">Load</button>
+    </div>
+    <a href="../../">Portfolio</a>
+  </header>
+  <main>
+    <div id="tools" role="group" aria-label="Bench tools"></div>
+    <div class="workbench">
+      <section class="stage" aria-label="Optical bench">
+        <canvas width="1000" height="704" tabindex="0" aria-label="Optical bench. Drag objects to move them, or use the inspector to change their settings."></canvas>
+        <div id="loading" role="status">Loading the optical solver…</div>
+        <noscript>Enable JavaScript and WebAssembly to run Light Lab.</noscript>
+        <div class="guidance"><span id="hint" role="status"></span><span id="position">100 × 70.4 cm</span></div>
+      </section>
+      <aside>
+        <div class="panel">
+          <div class="title"><h2>Inspector</h2><button id="delete" disabled>Delete</button></div>
+          <select id="objects" aria-label="Selected object"></select>
+          <div id="fields"></div>
+        </div>
+        <div class="panel">
+          <h2>Detector readings</h2>
+          <div id="readings"></div>
+        </div>
+        <div class="panel options">
+          <label><input type="checkbox" checked id="grid">Grid</label>
+          <label><input type="checkbox" id="fresnel">Glass reflections</label>
+        </div>
+      </aside>
+    </div>
+  </main>
+  <footer>
+    <span>Light Lab 2D · C++ &amp; WebAssembly</span>
+    <a href="../../case-studies/light-lab/">How it works</a>
+    <a href="raylib-LICENSE.txt">raylib</a>
+    <a href="Emscripten-LICENSE.txt">Emscripten</a>
+  </footer>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "c7afe1f0f85d4a589273708badf8c73a"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
