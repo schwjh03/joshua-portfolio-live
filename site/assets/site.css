@@ -51,7 +51,7 @@ img { display: block; height: auto; max-width: 100%; }
 .site-header { gap: clamp(18px,2vw,32px); min-height: 80px; position: relative; z-index: 2; }
 .site-header::before { content: ""; position: absolute; left: 50%; transform: translateX(-50%); width: 100%; bottom: 0; border-bottom: 1px solid #ffffff12; }
 .brand { gap: 10px; font-size: 1.24rem; letter-spacing: -.05em; }
-.brand strong { font-weight: 740; }
+.brand strong { font-weight: 740; white-space: nowrap; }
 .brand img { width: 36px; height: 36px; image-rendering: pixelated; }
 .site-nav { gap: clamp(18px,2.1vw,34px); margin-left: auto; }
 .site-nav a,.header-social a { min-height: 42px; color: #c0c4d6; font-size: .89rem; font-weight: 520; }
@@ -173,6 +173,10 @@ img { display: block; height: auto; max-width: 100%; }
   .feature-links { align-items: flex-start; flex-direction: column; gap: 0; }
   .intro .button { padding-inline: 16px; }
 }
+@media(min-width:926px) and (max-width:1030px) {
+  .site-nav { gap: 16px; }
+  .header-social { display: none; }
+}
 @media(max-width:925px) {
   .site-header { flex-wrap: wrap; gap: 0 20px; padding-block: 14px; min-height: 71px; }
   .js .menu-toggle { display: inline-flex; min-height: 40px; padding: 8px 12px; margin-left: auto; }
@@ -226,9 +230,14 @@ img { display: block; height: auto; max-width: 100%; }
   .project-total { display: none; }
 }
 @media(max-width:395px) {
+  .site-header { gap: 0 8px; }
+  .brand { gap: 6px; font-size: 1.12rem; }
   .intro .button { padding-inline: 12px; font-size: .87rem; }
 }
 @media(max-width:345px) {
+  .brand { font-size: 1rem; }
+  .brand img { width: 26px; height: 26px; }
+  .js .menu-toggle { padding-inline: 8px; gap: 4px; }
   .row-title .spark { display: none; }
   .intro .button { padding-inline: 9px; }
   .intro .button .glyph { display: none; }
