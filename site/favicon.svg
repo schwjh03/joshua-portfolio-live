@@ -1,1 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="#20291f"/><text x="9" y="43" font-family="Arial,sans-serif" font-weight="bold" font-size="33" fill="#d6ef86">JS</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" shape-rendering="crispEdges">
+  <path fill="#b697ff" d="M2 4h5v2h3v3h12V6h3V4h5v20h-3v3h-4v2H9v-2H5v-3H2z"/>
+  <path fill="#ddceff" d="M4 6h2v2h3v3h14V8h3V6h2v15h-2v3h-4v2H10v-2H6v-3H4z"/>
+  <path fill="#f599b3" d="M5 8h2v2h2v2H5zm22 0h-2v2h-2v2h4zM5 20h4v2H5zm18 0h4v2h-4z"/>
+  <path fill="#16132c" d="M9 15h3v5H9zm11 0h3v5h-3zm-5 5h2v2h-2zm-2 2h2v2h-2zm4 0h2v2h-2z"/>
+</svg>

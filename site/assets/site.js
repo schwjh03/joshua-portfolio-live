@@ -23,21 +23,3 @@ for(const tour of document.querySelectorAll('.project-tour')){
   panels.forEach((panel,i)=>{panel.hidden=i!==index;});
  });
 }
-
-const showcase=document.querySelector('.hero-showcase');
-if(showcase){
- const previews={
-  light:{image:'./assets/light-lab.png',alt:'Light Lab 2D optical workbench: a prism separates white light into a spectrum',title:'Light Lab 2D',kind:'C++ · Interactive simulation',href:'./demos/light-lab/'},
-  neon:{image:'./assets/neon-ante-table.png',alt:'Actual Neon Ante Poker table with cards, relics, and a live scoring preview',title:'Neon Ante Poker',kind:'C++ · Browser & Windows',href:'./demos/neon-ante/'},
-  whiskerfall:{image:'./assets/case-studies/whiskerfall-platforms.jpg',alt:'Actual Whiskerfall battle with platforms and changing attack patterns',title:'Whiskerfall Cottage',kind:'JavaScript · Browser RPG',href:'./demos/whiskerfall/'}
- };
- const buttons=[...showcase.querySelectorAll('[data-showcase]')];
- buttons.forEach(button=>button.addEventListener('click',()=>{
-  const p=previews[button.dataset.showcase];if(!p)return;
-  const image=showcase.querySelector('#showcase-image');image.src=p.image;image.alt=p.alt;
-  showcase.querySelector('#showcase-title').textContent=p.title;showcase.querySelector('#showcase-kind').textContent=p.kind;
-  const link=showcase.querySelector('#showcase-link');link.href=p.href;link.setAttribute('aria-label','Explore '+p.title);
-  const action=showcase.querySelector('#showcase-action');action.href=p.href;action.textContent=p.href.includes('demos/')?'Play in browser':'Explore project';
-  buttons.forEach(item=>item.setAttribute('aria-pressed',String(item===button)));
- }));
-}

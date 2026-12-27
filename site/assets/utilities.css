@@ -1,12 +1,12 @@
 .utilities {
   color-scheme: dark;
-  --panel: #181425;
-  --border: #443954;
+  --panel: #121729;
+  --border: #303752;
   --quiet: #bbb3cd;
-  --mint: #87e3d5;
+  --mint: #bda6ff;
   --mono: Consolas, "Courier New", monospace;
-  background: radial-gradient(ellipse 55% 400px at 75% 0, #35215199, transparent),
-              linear-gradient(180deg, #141020, transparent 420px);
+  background: radial-gradient(ellipse 55% 400px at 75% 0, #39296666, transparent),
+              linear-gradient(180deg, #101325, transparent 420px);
   font-size: .92rem;
   line-height: 1.5;
 }
@@ -23,7 +23,7 @@
 .u-hero, .u-heading, .u-bar { justify-content: space-between; }
 .u-hero { min-height: 158px; margin-bottom: 22px; }
 .u-hero h1 { font-size: clamp(2.4rem,4.8vw,3.55rem); letter-spacing: -.056em; margin-bottom: 13px; }
-.u-hero h1 span { color: #c4a8f2; }
+.u-hero h1 span { color: #bda6ff; }
 .u-hero p { font-size: 1rem; }
 .u-hero img { width: min(36%,390px); margin-right: 3%; }
 .u-layout { display: grid; grid-template-columns: 245px minmax(0,1fr); gap: clamp(30px,4vw,60px); }
@@ -49,7 +49,7 @@
 }
 .u-side a .u-icon { color: #b59eda; width: 21px; height: 21px; }
 .u-side a:hover { background: #211a30; color: white; }
-.u-side a[aria-current] { color: var(--mint); border-color: #355157; background: #192731; }
+.u-side a[aria-current] { color: var(--mint); border-color: #50426e; background: #241f3b; }
 .u-side a[aria-current] .u-icon { color: inherit; }
 .u-side p {
   margin-top: 20px;
